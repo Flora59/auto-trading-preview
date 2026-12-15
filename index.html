@@ -72,7 +72,7 @@ html{scroll-padding-top:78px}body{background:#e8ede8;font-size:14px}.sidebar{dis
         <div class="panel-heading"><div><span class="section-number">RULES</span><h2 id="strategyTitle">多周期布林策略</h2></div><span class="tag amber-tag">参数已记录 · 执行待接入</span></div>
         <div class="strategy-parameters"><div><span>布林周期 / 标准差倍数</span><strong>10 <em>/</em> 1.5</strong><small>4 小时 · 30 分钟 · 15 分钟</small></div><div><span>单票总仓位上限</span><strong>30<em>%</em></strong><small>占账户总资金，分批进场</small></div><div><span>持仓成本止损</span><strong class="red">−8<em>%</em></strong><small>成本参考价 × 0.92，触发清仓</small></div><div><span>美股交易时段</span><strong class="session-title">全部可交易时段</strong><small>盘前 / 盘中 / 盘后 / 可用夜盘</small></div></div>
         <div class="rules-grid">
-          <article class="rule-card"><div class="rule-heading"><h3>01 / 开仓条件</h3><span>三批 · 每批 10%</span></div><ol><li><b>4 小时 2 根 + 30 分钟 5 根</b><p>各周期最近连续的已收盘 K 线，收盘价均高于各自对应中轨；两个周期中轨方向同向。</p></li><li><b>15 分钟回踩</b><p>回踩中轨不跌破，再分批买入；不套用连续收稳根数。</p></li><li><b>仓位约束</b><p>最多三批，每批占总资金 10%；单票累计不超过 30%。</p></li></ol><div class="rule-pending">待确认：方向判定、回踩容差、独立信号与加仓间隔。</div></article>
+          <article class="rule-card"><div class="rule-heading"><h3>01 / 开仓条件</h3><span>三批 · 每批 10%</span></div><ol><li><b>4 小时 2 根 + 30 分钟 5 根</b><p>各周期最近连续的已收盘 K 线，收盘价均高于各自对应中轨；4 小时和 30 分钟中轨都必须向上，走平或向下不满足条件。</p></li><li><b>15 分钟回踩</b><p>回踩中轨不跌破，再分批买入；不套用连续收稳根数。</p></li><li><b>仓位约束</b><p>最多三批，每批占总资金 10%；单票累计不超过 30%。</p></li></ol><div class="rule-pending">待确认：中轨上行计算跨度、回踩容差、独立信号与加仓间隔。</div></article>
           <article class="rule-card"><div class="rule-heading"><h3>02 / 分段止盈</h3><span>50 / 30 / 20</span></div><ol><li><b>4 小时上轨 · 平 50%</b><p>价格触及上轨，先锁定一部分利润。</p></li><li><b>30 分钟上轨 · 再平 30%</b><p>第一阶段之后，触及上轨执行第二档。</p></li><li><b>剩余 20% · 跟随趋势</b><p>保留趋势仓位，继续受止损规则约束。</p></li></ol><div class="rule-pending">待确认：减仓比例基准、同一时刻双触轨的处理。</div></article>
           <article class="rule-card"><div class="rule-heading"><h3>03 / 止损与退出</h3><span>盘中响应</span></div><ul><li><b>持仓成本亏损达到 8%</b><p>触发全清，不以账户总资金计算亏损比例。</p></li><li><b>15 分钟中轨反向跌破</b><p>盘中立即触发全清，不等待 K 线收盘。</p></li><li><b>4 小时收不回中轨 → 全清</b><p>30 分钟有效跌破下轨 → 先平半仓。</p></li></ul><div class="rule-pending">待确认：30 分钟有效跌破标准、重复触发防护。</div></article>
         </div>
@@ -99,7 +99,7 @@ const CATALOG = {
 };
 const KEY = 'flora-trading-preview-v1';
 // Confirmed parameters. This UI preview does not execute a trading strategy.
-const STRATEGY = Object.freeze({ bollPeriod: 10, bollMultiplier: 1.5, confirmedBars4h: 2, confirmedBars30m: 5, entryBatches: 3, batchAllocation: 0.10, symbolAllocation: 0.30, costStopLoss: 0.08, intrabar15mStop: true, sessionScope: 'all_supported' });
+const STRATEGY = Object.freeze({ bollPeriod: 10, bollMultiplier: 1.5, confirmedBars4h: 2, confirmedBars30m: 5, midlineDirection: 'both_up', entryBatches: 3, batchAllocation: 0.10, symbolAllocation: 0.30, costStopLoss: 0.08, intrabar15mStop: true, sessionScope: 'all_supported' });
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
