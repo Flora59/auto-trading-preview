@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>FLORA · 手机交易工作台</title>
+  <style>:root{--bg:#f5f6f8;--white:#fff;--ink:#202932;--muted:#89919b;--line:#e9edf0;--green:#138563;--lime:#d5ee97;--nav:#16252a;--red:#c65353;--font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:14px var(--font);-webkit-font-smoothing:antialiased}button,input{font:inherit}button,a,input,label{ -webkit-tap-highlight-color:transparent}button{cursor:pointer;transition:background .18s,transform .18s}button:disabled{opacity:.5;cursor:not-allowed}button:not(:disabled):active{transform:translateY(1px)}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #95b6a1;outline-offset:3px}button{white-space:nowrap}h1,h2,h3,p{margin:0}.sidebar{width:218px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:#b2bdbf;padding:34px 18px 0;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:13px;align-items:center;padding:0 13px;color:#fff;font-size:30px;font-weight:650;letter-spacing:-1.5px}.brand-mark{display:flex;position:relative;align-items:center;justify-content:center;width:38px;height:40px;background:var(--lime);border-radius:11px;color:#23392e;font:bold italic 35px Georgia}.brand-mark>span{position:absolute;font:16px var(--font);right:3px;top:0}.brand-caption{display:block;font:8px var(--font);letter-spacing:1.6px;color:#90a09f;margin-top:5px}.workspace-label{margin:43px 13px 20px;font-size:11px;color:#819194;display:flex;justify-content:space-between}nav{display:grid;gap:8px}nav a{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:7px;font-size:13px}nav a:hover{background:#22343a}nav a.active{background:#31423a;color:#d6eca7}.nav-icon{font-size:20px;width:20px;line-height:20px}.nav-count{margin-left:auto;background:#44573f;border-radius:5px;font:10px var(--mono);padding:3px 6px}.sidebar-bottom{margin-top:auto}.connection{padding:20px 12px;font-size:11px;line-height:1.5}.status-dot{display:inline-block;background:#56ad83;border-radius:50%;width:6px;height:6px;margin-right:7px;flex-shrink:0}.connection .sub{display:block;font-size:10px;margin:7px 0 0 13px;color:#829292}.profile{display:flex;align-items:center;gap:10px;border-top:1px solid #304043;padding:22px 10px}.avatar{background:#43564e;color:#e1eddb;border:1px solid #597061;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:14px}.profile>div{color:#edf0ee;font-size:12px}.profile>div>span{display:block;color:#839391;font-size:10px;margin-top:5px}.profile-dot{margin-left:auto;font-size:12px}.main-wrap{margin-left:218px}.topbar{height:73px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#fff;padding:0 40px}.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb span{padding:0 15px;color:#c3c8ca}.breadcrumb b{font-weight:500;color:#4f5a60}.topbar-right{display:flex;align-items:center;gap:22px;font-size:11px}.market-label{color:#6d7882}.demo-badge{background:#f3f6e9;color:#657b35;font-size:11px;padding:6px 10px;border:1px solid #e6edcf;border-radius:5px}.demo-badge span{display:inline-block;width:5px;height:5px;border-radius:50%;background:#9cb753;margin-right:5px}.icon-button{border:1px solid var(--line);color:#76818a;background:white;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px}.icon-button:hover{background:var(--bg)}main{max-width:1480px;margin:auto;padding:37px 40px 0}.page-intro{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.eyebrow{font-size:9px;font-weight:600;letter-spacing:2px;color:#8b9697}.page-intro h1{font-size:29px;letter-spacing:-.9px;font-weight:650;margin:9px 0 10px}.title-dot{color:var(--green);padding-left:3px}.page-intro p{font-size:12px;color:#828d96;letter-spacing:.3px}.intro-meta{display:grid;gap:9px;text-align:right;padding-top:10px}.subtle{font-size:11px;color:#8a939b}.status-text{font-size:12px;color:#527361}.demo-notice{background:#eef2ee;border:1px solid #e4eae3;border-radius:7px;display:flex;align-items:center;gap:9px;color:#728171;padding:10px 13px;font-size:10px;margin-bottom:21px;line-height:1.6}.notice-icon{border:1px solid #8f9d89;display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;font-size:9px;flex-shrink:0}.demo-notice button{margin-left:auto;border:0;background:none;color:#66755c;font-size:10px;padding:0 0 0 12px}.demo-notice button span{margin-left:6px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}.metrics article{padding:20px 21px;background:#fff;border:1px solid var(--line);border-radius:9px}.metric-label{display:flex;justify-content:space-between;font-size:11px;color:#7f8992}.metric-label>span{color:#9aa5ab}.metrics strong{font-size:25px;letter-spacing:-.7px;font-weight:600;display:block;margin:15px 0 11px;font-variant-numeric:tabular-nums}.metric-note{display:flex;gap:9px;justify-content:space-between;color:#9aa1a7;font-size:9px}.green{color:var(--green)!important}.red{color:var(--red)!important}.workspace-grid{display:grid;grid-template-columns:1fr 1.07fr;gap:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.current-panel,.switch-panel{padding:23px 25px 0}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-heading>div{display:flex;align-items:center;gap:10px}.panel-heading h2{font-size:14px;font-weight:600}.section-number{font:10px var(--mono);color:#a5adb4;border:1px solid var(--line);border-radius:4px;padding:3px 5px}.tag{font-size:9px;padding:5px 8px;border-radius:4px}.green-tag{background:#eef7f2;color:#408566}.amber-tag{background:#fff5e5;color:#a97a2e}.stock-heading{display:flex;align-items:center;gap:12px;margin-top:27px}.stock-icon{height:44px;width:44px;border:1px solid #e8ebef;background:#f5f7f9;border-radius:11px;display:grid;place-items:center;font-size:25px;font-weight:600;color:#333e48}.stock-heading h3{font-size:21px;letter-spacing:-.3px;margin-bottom:5px}.stock-heading h3 span{font-size:12px;color:#9ba3aa;font-weight:400;margin-left:2px}.exchange{font:9px var(--mono);letter-spacing:1px;color:#8a959c;margin-left:auto}.quote-row{margin-top:22px;display:flex;gap:11px;align-items:center}.quote-row strong{font-size:31px;font-weight:550;letter-spacing:-1px;font-variant-numeric:tabular-nums}.quote-row .green{font-size:11px;background:#eef6f0;padding:4px 7px;border-radius:4px}.quote-label{font-size:9px;color:#a0a8af;margin-left:auto}.chart{height:155px;position:relative;margin:16px 0 23px;padding-right:27px;padding-bottom:20px}.chart svg{width:100%;height:100%;position:relative}.chart-grid{position:absolute;inset:0 0 20px;display:flex;flex-direction:column;justify-content:space-between;font:9px var(--mono);color:#a8afb5}.chart-grid span{text-align:right;background:linear-gradient(transparent calc(50% - .5px),#edf0f1 50%,transparent calc(50% + .5px))}.chart-time{display:flex;justify-content:space-between;font:9px var(--mono);color:#a8afb5;margin-top:9px}.strategy-detail{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;border-top:1px solid var(--line);padding:21px 0}.strategy-detail>div{display:flex;justify-content:space-between;font-size:10px;gap:8px}.strategy-detail span{color:#8a949d}.strategy-detail b{font-weight:500}.managed-list{font-size:10px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.managed-chip{background:#f4f6f7;padding:6px 9px;border-radius:5px;color:#7d8990}.managed-chip b{color:#445b52;font-weight:500}.card-foot{border-top:1px solid var(--line);font-size:10px;color:#89958c;padding:16px 0;display:flex;align-items:center}.card-foot .status-dot{background:#8fa98f;width:5px;height:5px}.small-label{font-size:10px;color:#98a1a9}.field-label{display:flex;justify-content:space-between;font-size:11px;margin-top:24px;margin-bottom:10px}.field-label span{font-size:10px;color:#8b949c}.search-box{display:flex;align-items:center;gap:10px;border:1px solid #dfe4e8;border-radius:6px;padding:0 12px;height:42px}.search-box:focus-within{border-color:#8ba78c;box-shadow:0 0 0 3px #eef4ed}.search-box>span:first-child{font-size:23px;color:#8a969d}.search-box input{border:0;outline:0!important;width:100%;min-width:0;background:transparent;font:12px var(--mono);color:var(--ink)}.input-suffix{font:11px var(--mono);color:#8e999f}.stock-options{display:flex;gap:7px;margin-top:9px}.stock-options button{border:1px solid #e8ecef;background:#fff;border-radius:4px;padding:4px 10px;font:9px var(--mono);color:#8d969c}.stock-options button:hover,.stock-options button.selected{background:#edf3e9;border-color:#dce7d6;color:#557647}.symbol-feedback{display:flex;align-items:center;gap:9px;min-height:51px;margin:10px 0 16px;padding:10px 12px;border-radius:6px;background:#f8f9fa}.mini-stock{width:27px;height:27px;background:white;border:1px solid #eee;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#c35b5c}.symbol-feedback b{display:block;font-size:11px;font-weight:500}.symbol-feedback div>span{display:block;font-size:9px;color:#96a0a8;margin-top:3px}.valid-label{font-size:9px;color:#73917d;margin-left:auto}.mode-group{border:0;padding:0;margin:0;display:grid;gap:8px}.mode-group legend{font-size:11px;margin-bottom:10px;padding:0}.mode-card{display:flex;align-items:center;position:relative;gap:10px;padding:12px;border:1px solid #e7ebed;border-radius:6px;cursor:pointer;transition:background .15s}.mode-card:has(input:checked){background:#f5f8ef;border-color:#b5cc91}.mode-card:has(input:focus-visible){outline:3px solid #95b6a1;outline-offset:2px}.mode-card input{position:absolute;opacity:0;width:1px;height:1px}.radio-mark{width:14px;height:14px;border:1px solid #cbd2d6;background:#fff;border-radius:50%;flex-shrink:0}.mode-card:has(input:checked) .radio-mark{border:4px solid #79944e}.mode-copy{display:grid;gap:5px}.mode-copy strong{font-size:11px;font-weight:550}.mode-copy small{font-size:9px;color:#90999d;line-height:1.5}.mode-copy em{font-size:8px;font-style:normal;color:#76914a;background:#e6efcf;border-radius:3px;padding:2px 5px;margin-left:6px}.mode-glyph{margin-left:auto;font-size:18px;color:#a0aba3}.switch-summary{font-size:10px;color:#7e8e70;margin:15px 0 11px;line-height:1.5}.primary-button{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#33482b;border:1px solid #cce28f;border-radius:6px;padding:12px 18px;font-size:12px;font-weight:600}.primary-button:hover:not(:disabled){background:#c8e583}.switch-panel>.primary-button{width:100%;justify-content:space-between}.button-caption{font-size:9px;color:#a2aaa9;text-align:center;margin:11px 0 17px}.risk-bar{display:flex;align-items:center;gap:32px;background:#fff;border:1px solid var(--line);border-radius:9px;margin:20px 0 24px;padding:20px 24px}.risk-info{display:flex;gap:12px;align-items:center}.shield{font-size:26px;color:#718d64;background:#f2f6ed;width:38px;height:38px;border-radius:8px;display:grid;place-items:center}.risk-info strong{display:block;font-size:12px;font-weight:600;margin-bottom:6px}.risk-info div>span{font-size:9px;color:#929ba2}.exposure{width:220px;margin-left:auto}.exposure>div:first-child{display:flex;justify-content:space-between;gap:20px;font-size:9px}.exposure b{font-weight:500;font-family:var(--mono)}.exposure em{font:9px var(--font);color:#a1a9ae}.progress-track{height:4px;border-radius:5px;background:#edf1e9;margin-top:10px;overflow:hidden}.progress-track span{display:block;width:31%;height:100%;background:#9ebd77;border-radius:5px;transition:width .3s}.risk-actions{display:flex;gap:10px}.secondary-button,.danger-button{border:1px solid #dfe5e8;background:#fff;border-radius:6px;padding:10px 13px;font-size:11px;color:#616e78}.secondary-button:hover{background:#f5f7f8}.danger-button{border-color:#efdcdc;color:#bd5b5b}.danger-button:hover{background:#fff1f0}.positions-panel .panel-heading,.activity-panel .panel-heading{padding:19px 24px;border-bottom:1px solid var(--line)}.table-tabs{gap:23px!important}.table-tabs button{position:relative;background:none;border:0;color:#949da5;padding:0;font-size:12px;height:22px}.table-tabs button.active{color:#303d39;font-weight:600}.table-tabs button.active:after{content:"";position:absolute;height:2px;background:#90ae62;bottom:-20px;left:0;right:0}.table-tabs button span,.count-pill{display:inline-block;background:#f1f3f4;border-radius:4px;padding:2px 5px;margin-left:5px;font:9px var(--mono);color:#839087}.table-container{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:10px;color:#949da5;font-weight:400;background:#fafbfc;padding:13px 23px}td{font-size:11px;padding:17px 23px;border-top:1px solid #f0f2f3;font-variant-numeric:tabular-nums}td .secondary-button{font-size:10px;padding:5px 9px}td b{font-size:12px;font-weight:600}td small{font-size:9px;color:#9ba4ac;display:block;margin-top:4px}.table-symbol{display:flex;align-items:center;gap:10px}.table-symbol>span{background:#f1f4f6;border:1px solid #e8edf0;width:29px;height:29px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#687780}.empty-state{text-align:center;padding:35px;color:#929da3;font-size:12px}.activity-panel{margin-top:22px}.activity-panel .panel-heading{border-bottom:0;padding-bottom:10px}.activity-list{padding:0 24px 8px;max-height:300px;overflow-y:auto}.activity-row{display:flex;gap:12px;padding:17px 0;border-bottom:1px solid #eff1f3;align-items:flex-start}.activity-row:last-child{border:0}.activity-icon{height:26px;width:26px;border-radius:50%;display:grid;place-items:center;background:#f0f6ec;color:#799664;font-size:12px;flex-shrink:0}.activity-copy{flex:1}.activity-copy b{font-size:11px;font-weight:500}.activity-copy p{font-size:10px;line-height:1.7;color:#97a0a8;margin-top:5px}.activity-row time{font:9px var(--mono);color:#9aa4aa;margin-left:auto;padding-top:4px;white-space:nowrap}footer{display:flex;align-items:center;justify-content:space-between;padding:26px 0;color:#9aa4aa;font-size:9px}footer b{font-size:17px;letter-spacing:-1px;color:#84928a}footer>span:last-child{font-size:8px;letter-spacing:1px}footer i{padding:0 9px}dialog{width:min(520px,calc(100% - 32px));max-height:90vh;border:1px solid #dde5db;border-radius:14px;padding:27px;color:var(--ink);box-shadow:0 24px 90px #1225222b}dialog::backdrop{background:#11252470;backdrop-filter:blur(3px)}.dialog-top{display:flex;align-items:center;justify-content:space-between}dialog h2{font-size:23px;margin:14px 0 18px}.dialog-route{background:#f4f7ef;border:1px solid #e3eadb;border-radius:8px;padding:18px;display:flex;justify-content:space-between;align-items:center;font:600 20px var(--mono);margin-bottom:18px}.dialog-route span{font-size:12px;color:#8c9c7b}.plan-list{padding:0;list-style:none;display:grid;gap:14px;font-size:12px;line-height:1.8}.plan-list li{display:flex;gap:12px}.plan-list .step{display:grid;place-items:center;border:1px solid #e1e8dc;color:#76905c;border-radius:50%;width:23px;height:23px;font:10px var(--mono);flex-shrink:0}.dialog-note{background:#f6f7f8;border-radius:6px;padding:12px;font-size:11px;color:#7f8b90;line-height:1.8;margin-top:18px}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}.dialog-actions .primary-button{font-size:11px}.dialog-actions .primary-button.danger-confirm{background:#bd5656;border-color:#bd5656;color:white}.confirm-check{display:flex;gap:9px;font-size:12px;line-height:1.7;margin-top:18px;align-items:flex-start}.confirm-check input{accent-color:#b34e4e;margin-top:4px}.toast{position:fixed;bottom:24px;left:calc(50% + 109px);transform:translate(-50%,20px);background:#213c31;color:#e8f1e7;border:1px solid #4b6953;border-radius:8px;padding:13px 20px;font-size:12px;box-shadow:0 7px 30px #142b2226;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}.running-step{color:#8a9c7c;font-size:12px;line-height:2.2}.running-step.done{color:var(--green)}.execution-progress{height:5px;background:#eef2e9;border-radius:8px;overflow:hidden;margin:20px 0}.execution-progress>span{display:block;height:100%;background:#9fbe71;transition:width .3s}.paused-hint{color:#ad7c34;font-size:10px;margin-top:8px}.storage-warning{color:#a57636!important}
+@media(min-width:1550px){main{padding-top:45px}.workspace-grid{grid-template-columns:1fr 1fr}.chart{height:175px}.current-panel,.switch-panel{padding-left:30px;padding-right:30px}}
+@media(max-width:1200px){.sidebar{width:185px;padding-left:12px;padding-right:12px}.main-wrap{margin-left:185px}.topbar{padding:0 26px}main{padding:28px 26px 0}.metrics{gap:10px}.metrics article{padding:16px}.metrics strong{font-size:22px}.metric-note{font-size:8px;flex-wrap:wrap;gap:4px}.current-panel,.switch-panel{padding-left:19px;padding-right:19px}.workspace-grid{gap:16px}.strategy-detail{grid-template-columns:1fr;gap:12px}.risk-bar{gap:18px;padding:17px}.exposure{width:180px}.risk-info div>span{max-width:120px;display:block;line-height:1.5}.toast{left:calc(50% + 92px)}th,td{padding-left:16px;padding-right:16px}}
+@media(max-width:960px){.sidebar{width:70px;padding:25px 8px 0}.brand{padding:0 8px}.brand>span:last-child,.workspace-label,.sidebar-bottom,nav a .nav-count{display:none}.brand-mark{min-width:36px}nav{margin-top:36px}nav a{font-size:0;gap:0;padding:14px 17px}.nav-icon{font-size:20px}.main-wrap{margin-left:70px}.metrics strong{font-size:20px}.risk-bar{flex-wrap:wrap}.risk-info{flex:1}.exposure{width:200px}.risk-actions{width:100%;justify-content:flex-end;border-top:1px solid var(--line);padding-top:14px}.toast{left:calc(50% + 35px)}.small-label{font-size:9px}}
+@media(max-width:700px){.sidebar{display:none}.main-wrap{margin:0}.topbar{height:59px;padding:0 18px}.topbar-right{gap:12px}.market-label{display:none}main{padding:25px 16px 0}.page-intro h1{font-size:26px}.intro-meta{display:none}.demo-notice{align-items:flex-start;font-size:9px}.notice-icon{margin-top:2px}.demo-notice button{font-size:9px}.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics article{padding:16px}.metrics strong{font-size:24px}.metric-note{font-size:9px}.workspace-grid{grid-template-columns:1fr}.current-panel,.switch-panel{padding:21px 20px 0}.chart{height:140px}.strategy-detail{grid-template-columns:1fr 1fr;gap:18px}.switch-panel .mode-copy small{font-size:10px}.risk-bar{padding:17px;gap:15px}.risk-info{flex:initial}.exposure{flex:1;min-width:130px}.risk-info div>span{max-width:110px}.risk-actions button{flex:1}.positions-panel .panel-heading,.activity-panel .panel-heading{padding:18px 17px}.positions-panel .small-label{display:none}.table-tabs button.active:after{bottom:-19px}.activity-list{padding:0 17px 5px}.activity-row{flex-wrap:wrap;gap:9px}.activity-row time{margin-left:35px;font-size:9px}.activity-copy{min-width:70%}footer{gap:15px;flex-wrap:wrap;font-size:8px}.toast{left:50%;width:max-content}.dialog-route{font-size:17px}.mode-card{padding:13px 11px}.small-label{font-size:9px}}
+.strategy-panel{margin-bottom:24px;padding:24px}.strategy-parameters{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border:1px solid var(--line);border-radius:8px;background:#fafbf9}.strategy-parameters>div{padding:18px;border-right:1px solid var(--line)}.strategy-parameters>div:last-child{border:0}.strategy-parameters span,.strategy-parameters small{display:block;font-size:10px;color:#87928d;line-height:1.7}.strategy-parameters strong{display:block;font-size:25px;margin:10px 0;font-weight:600}.strategy-parameters em{font-size:14px;font-style:normal;color:#99a391}.strategy-parameters .session-title{font-size:16px;margin-top:16px;margin-bottom:17px}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.rule-card{border:1px solid var(--line);border-radius:7px;padding:17px;display:flex;flex-direction:column}.rule-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.rule-heading h3{font-size:12px;font-weight:600}.rule-heading>span{font-size:9px;color:#8b9b7d}.rule-card ol,.rule-card ul{padding-left:17px;margin:18px 0 8px}.rule-card li{font-size:11px;color:#7c9180;padding-left:3px;margin-bottom:15px}.rule-card b{color:#46554d;font-size:11px;font-weight:600}.rule-card p{color:#89938f;font-size:10px;line-height:1.8;margin-top:5px}.rule-pending{font-size:10px;line-height:1.8;border-top:1px dashed #e8e8db;padding-top:11px;color:#9a875d;margin-top:auto}.strategy-notes{font-size:10px;line-height:1.8;color:#87928e;padding:14px 16px;background:#f6f8f4;border-radius:6px;margin-top:18px}.strategy-notes p+p{margin-top:6px}@media(max-width:1100px){.strategy-parameters{grid-template-columns:1fr 1fr}.strategy-parameters>div{border-bottom:1px solid var(--line)}.strategy-parameters>div:nth-child(2){border-right:0}.strategy-parameters>div:nth-child(3){border-bottom:0}.rules-grid{grid-template-columns:1fr}.rule-card ol,.rule-card ul{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.rule-heading h3{font-size:13px}}@media(max-width:700px){.strategy-panel{padding:18px}.strategy-panel .panel-heading{align-items:flex-start;flex-wrap:wrap}.strategy-parameters>div{padding:13px}.strategy-parameters .session-title{font-size:14px}.strategy-parameters small{font-size:9px}.rule-card ol,.rule-card ul{display:block}.strategy-parameters span{font-size:9px}.rule-card p{font-size:11px}.risk-info strong{font-size:11px}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Phone workspace. Also stays phone-sized when opened on a desktop. */
+html{scroll-padding-top:78px}body{background:#e8ede8;font-size:14px}.sidebar{display:none}.main-wrap{margin:0 auto;max-width:480px;min-height:100dvh;background:#f5f6f8;padding-bottom:calc(85px + env(safe-area-inset-bottom));box-shadow:0 0 60px #233e3010}.topbar{position:sticky;top:0;z-index:12;height:66px;padding:0 20px;background:#ffffffed;backdrop-filter:blur(15px)}.breadcrumb{font-size:23px;font-weight:700;letter-spacing:-1px;color:#264131}.topbar-right{gap:12px}.market-label{display:none}.demo-badge{font-size:10px}.icon-button{min-width:40px;min-height:40px;font-size:16px}main{padding:25px 18px 0;max-width:none}.page-intro{margin-bottom:23px}.page-intro h1{font-size:29px}.page-intro p{font-size:12px;line-height:1.8}.eyebrow{font-size:9px}.intro-meta{display:none}.demo-notice{font-size:11px;padding:12px;align-items:flex-start;line-height:1.8;flex-wrap:wrap;margin-bottom:18px}.demo-notice>.notice-icon{margin-top:3px}.demo-notice>span:nth-child(2){flex:1}.demo-notice button{min-height:36px;font-size:11px;flex-basis:100%;text-align:right;padding:0}.metrics{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.metrics article{padding:16px 14px}.metric-label{font-size:11px}.metrics strong{font-size:23px;margin:16px 0 12px}.metric-note{display:grid;gap:5px;font-size:9px}.current-panel,.switch-panel{padding:20px 18px 0}.panel-heading h2{font-size:14px}.small-label{font-size:10px}.stock-heading{margin-top:23px}.stock-heading .subtle{font-size:11px}.stock-heading h3{font-size:23px}.quote-row strong{font-size:33px}.quote-label{font-size:10px}.chart{height:125px;margin-bottom:22px}.strategy-detail{grid-template-columns:1fr;gap:16px}.strategy-detail>div{font-size:12px}.managed-list{font-size:11px}.managed-chip{padding:8px 10px}.card-foot{font-size:10px;line-height:1.7}.mobile-screen{display:none}.mobile-screen.active{display:block}.mobile-page-title{font-size:26px;letter-spacing:-.6px;margin:7px 0 9px}.mobile-page-sub{font-size:12px;color:#87948d;line-height:1.8;margin-bottom:22px}.mobile-nav{position:fixed;z-index:15;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;margin:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fffffff5;border-top:1px solid #e4e9e3;backdrop-filter:blur(16px)}.mobile-nav button{background:none;border:0;color:#8b9790;font-size:10px;border-radius:9px;min-height:52px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}.mobile-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mobile-nav button.active{background:#edf4e7;color:#426c3c;font-weight:600}.mobile-section-link{width:100%;margin:16px 0;border:1px solid #cedfae;border-radius:8px;background:#d5ee97;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#344b2b;min-height:48px}.mobile-footer{font-size:10px;color:#99a59c;text-align:center;line-height:1.9;padding:25px 0 12px}.field-label{font-size:12px;margin-top:23px}.search-box{height:48px}.search-box input{font-size:16px}.stock-options{gap:6px;flex-wrap:wrap}.stock-options button{min-height:40px;font-size:11px;flex:1;padding:6px}.symbol-feedback{min-height:62px}.symbol-feedback b{font-size:12px}.symbol-feedback div>span,.valid-label{font-size:10px}.mode-group{gap:10px}.mode-group legend{font-size:13px;margin-bottom:13px}.mode-card{padding:16px 12px;gap:12px}.mode-copy strong{font-size:13px}.mode-copy small{font-size:11px;line-height:1.8}.mode-copy em{font-size:9px}.mode-glyph{font-size:20px}.radio-mark{width:16px;height:16px}.switch-summary{font-size:11px;margin-top:18px}.primary-button,.secondary-button,.danger-button{min-height:46px;font-size:12px}.button-caption{font-size:10px;line-height:1.8;margin-bottom:18px}.risk-bar{flex-wrap:wrap;padding:18px;margin:18px 0;gap:20px}.risk-info{flex:1}.risk-info strong{font-size:12px}.risk-info div>span{font-size:10px;max-width:none}.exposure{width:100%;flex-basis:100%;margin:0}.exposure>div:first-child{font-size:11px}.exposure em{font-size:10px}.risk-actions{width:100%;display:grid;grid-template-columns:1.3fr 1fr;padding-top:14px}.risk-actions button{padding:10px}.positions-panel .panel-heading{padding:19px 16px}.positions-panel .small-label{display:none}.table-tabs{gap:18px!important}.table-tabs button{font-size:13px;height:36px}.table-tabs button.active:after{bottom:-19px}.table-container{overflow:visible}.table-container table,.table-container tbody{display:block;white-space:normal}.table-container thead{display:none}.table-container tr{display:grid;grid-template-columns:1fr 1fr;padding:18px;gap:17px 12px;border-top:1px solid var(--line)}.table-container td{border:0;padding:0;display:block;font-size:13px}.table-container td:before{content:attr(data-label);display:block;font-size:10px;color:#8d9892;margin-bottom:8px;font-weight:400}.table-container td:first-child{grid-column:1/-1}.table-container td:first-child:before{display:none}.table-symbol b{font-size:15px}.table-symbol>span{width:38px;height:38px;font-size:17px}.table-container td small{font-size:10px;line-height:1.6}.table-container td .tag{font-size:10px;display:inline-block;line-height:1.8}.table-container td button{min-height:40px;min-width:75px}.table-container td:last-child{grid-column:1/-1}.activity-panel{margin-top:18px}.activity-panel .panel-heading{padding:18px 16px;flex-wrap:wrap}.activity-panel .small-label{font-size:9px}.activity-list{padding:0 16px 8px;max-height:none}.activity-row{gap:10px;flex-wrap:wrap}.activity-copy{min-width:70%}.activity-copy b{font-size:12px;line-height:1.8}.activity-copy p{font-size:11px}.activity-row time{margin-left:36px;font-size:10px}.strategy-panel{padding:18px;margin-bottom:0}.strategy-panel .panel-heading{flex-wrap:wrap}.strategy-panel .section-number{display:none}.strategy-parameters{grid-template-columns:1fr 1fr;margin-top:18px}.strategy-parameters>div{padding:14px 10px;border-bottom:1px solid var(--line)}.strategy-parameters>div:nth-child(2){border-right:0}.strategy-parameters>div:nth-child(3){border-bottom:0}.strategy-parameters strong{font-size:26px}.strategy-parameters .session-title{font-size:14px;line-height:1.5;margin:12px 0}.strategy-parameters span,.strategy-parameters small{font-size:10px}.rules-grid{grid-template-columns:1fr;gap:13px}.rule-card{padding:16px}.rule-heading h3{font-size:14px}.rule-heading>span{font-size:10px}.rule-card ol,.rule-card ul{display:block;margin-top:18px}.rule-card b{font-size:12px}.rule-card p{font-size:12px;line-height:1.9}.rule-card li{margin-bottom:16px}.rule-pending,.strategy-notes{font-size:11px;line-height:1.9}.strategy-notes{padding:12px}.toast{left:50%;width:max-content;max-width:min(440px,calc(100% - 28px));bottom:calc(88px + env(safe-area-inset-bottom));font-size:12px;line-height:1.8}.dialog-top .eyebrow{font-size:9px}dialog{max-width:450px;width:calc(100% - 24px);padding:22px;max-height:calc(100dvh - 35px)}dialog h2{font-size:24px}.dialog-route{font-size:17px;padding:15px 12px;gap:6px}.dialog-route span{font-size:10px}.plan-list{font-size:13px;line-height:1.9}.dialog-note{font-size:12px}.dialog-actions{display:grid;grid-template-columns:1fr 1.4fr}.dialog-actions .primary-button{font-size:12px}.confirm-check{font-size:12px}.confirm-check input{min-width:19px;min-height:19px}.empty-state{font-size:12px;line-height:1.9;padding:32px 18px}@media(max-width:360px){main{padding-left:12px;padding-right:12px}.metrics strong{font-size:21px}.dialog-route{font-size:15px}.rule-heading>span{font-size:9px}.mode-copy small{font-size:10px}}
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">f<span>↗</span></span><span>flora<span class="brand-caption">TRADING WORKSPACE</span></span></a>
+    <div class="workspace-label">个人工作空间 <span>⌄</span></div>
+    <nav aria-label="主导航">
+      <a href="#overview" data-section="overview"><span class="nav-icon">▦</span>账户概览</a>
+      <a href="#management" class="active" data-section="management"><span class="nav-icon">⇄</span>标的管理 <span class="nav-count" id="navCount">1</span></a>
+      <a href="#positions" data-section="positions"><span class="nav-icon">▤</span>持仓与订单</a>
+      <a href="#activity" data-section="activity"><span class="nav-icon">◷</span>操作记录</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><span class="status-dot"></span>界面演示环境<span class="sub">长桥 OpenAPI · 尚未连接</span></div><div class="profile"><span class="avatar">F</span><div>Flora<span>个人交易账户</span></div><span class="profile-dot">•••</span></div></div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <b>标的管理</b></div><div class="topbar-right"><span class="market-label">美股 · USD</span><span class="demo-badge"><span></span> 模拟演示</span><button class="icon-button" id="helpButton" aria-label="查看演示说明">?</button></div></header>
+    <main>
+      <section id="overview" class="page-intro"><div><div class="eyebrow">YOUR TRADES. YOUR CONTROL.</div><h1>交易标的管理<span class="title-dot">.</span></h1><p>让策略保持运行，让每一次切换有据可循。</p></div><div class="intro-meta"><span class="subtle">工作台状态</span><span id="systemStatus" class="status-text"><i class="status-dot"></i>模拟监控中</span></div></section>
+      <div class="demo-notice"><span class="notice-icon">i</span><span>当前为交互原型，行情、持仓与成交均为模拟数据，所有操作不会发送真实订单。</span><button id="resetButton">重置演示 <span>↻</span></button></div>
+
+      <section class="metrics" aria-label="模拟账户概览">
+        <article><div class="metric-label">账户净资产 <span>↗</span></div><strong id="equity">$100,000.00</strong><div class="metric-note"><span class="green">模拟账户</span><span>初始资金 $100,000</span></div></article>
+        <article><div class="metric-label">持仓市值 <span>▤</span></div><strong id="marketValue">$18,642.00</strong><div class="metric-note"><span id="positionCount">1 个持仓标的</span><span>仅策略管理仓位</span></div></article>
+        <article><div class="metric-label">可用现金 <span>＄</span></div><strong id="cash">$81,358.00</strong><div class="metric-note"><span>未扣除挂单预留</span><span>USD</span></div></article>
+        <article><div class="metric-label">持仓浮动盈亏 <span>⌁</span></div><strong id="pnl" class="green">+$432.00</strong><div class="metric-note"><span id="pnlPercent" class="green">+2.37%</span><span>相对持仓成本</span></div></article>
+      </section>
+
+      <div class="workspace-grid" id="management">
+        <section class="panel current-panel"><div class="panel-heading"><div><span class="section-number">01</span><h2>当前交易标的</h2></div><span class="tag green-tag" id="activeBadge">监控中</span></div>
+          <div class="stock-heading"><div class="stock-icon" id="currentIcon">A</div><div><h3 id="currentSymbol">AAPL<span>.US</span></h3><span class="subtle" id="currentName">苹果 · Apple Inc.</span></div><span class="exchange">NASDAQ</span></div>
+          <div class="quote-row"><strong id="currentPrice">$186.42</strong><span class="green" id="currentChange">+1.24%</span><span class="quote-label">示例报价</span></div>
+          <div class="chart" aria-label="示意价格走势，非真实行情"><div class="chart-grid"><span>188</span><span>185</span><span>182</span></div><svg viewBox="0 0 500 140" preserveAspectRatio="none" role="img" aria-label="示意价格走势"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#158a65" stop-opacity=".14"/><stop offset="1" stop-color="#158a65" stop-opacity="0"/></linearGradient></defs><path d="M0 105 L14 108 29 94 41 98 55 76 68 83 80 70 96 88 109 78 123 86 138 69 150 72 167 56 181 64 194 48 207 56 222 44 239 51 254 34 267 46 282 40 295 53 309 37 325 45 342 27 355 34 370 23 387 29 401 18 417 33 431 22 446 27 460 13 477 20 490 10 500 15 V140 H0Z" fill="url(#chartFill)"/><path d="M0 105 L14 108 29 94 41 98 55 76 68 83 80 70 96 88 109 78 123 86 138 69 150 72 167 56 181 64 194 48 207 56 222 44 239 51 254 34 267 46 282 40 295 53 309 37 325 45 342 27 355 34 370 23 387 29 401 18 417 33 431 22 446 27 460 13 477 20 490 10 500 15" fill="none" stroke="#168967" stroke-width="2.4"/></svg><div class="chart-time"><span>09:30</span><span>12:00</span><span>16:00</span></div></div>
+          <div class="strategy-detail"><div><span>策略</span><b>BOLL · 10 / 1.5</b></div><div><span>运行模式</span><b>规则预览 · 未执行</b></div><div><span>策略管理持仓</span><b id="currentShares">100 股</b></div><div><span>未成交订单</span><b id="currentOrders">2 笔</b></div></div>
+          <div class="managed-list" id="managedList"></div><div class="card-foot"><span class="status-dot"></span><span>切换标的后，已有持仓仍受策略管理</span></div>
+        </section>
+
+        <section class="panel switch-panel"><div class="panel-heading"><div><span class="section-number">02</span><h2>切换交易标的</h2></div><span class="small-label">按你的节奏调整</span></div>
+          <label class="field-label" for="symbolInput">选择新标的 <span>美股</span></label><div class="search-box"><span aria-hidden="true">⌕</span><input id="symbolInput" type="text" value="TSLA" placeholder="输入股票代码，如 TSLA" autocomplete="off" maxlength="12" aria-describedby="symbolFeedback"><span class="input-suffix">.US</span></div>
+          <div class="stock-options" aria-label="演示可选标的"><button data-symbol="TSLA" class="selected">TSLA</button><button data-symbol="NVDA">NVDA</button><button data-symbol="MSFT">MSFT</button><button data-symbol="AAPL">AAPL</button><button data-symbol="SPY">SPY</button></div>
+          <div class="symbol-feedback" id="symbolFeedback" aria-live="polite"><span class="mini-stock">T</span><div><b>Tesla, Inc.</b><span>TSLA.US · NASDAQ</span></div><span class="valid-label">✓ 演示标的</span></div>
+          <fieldset class="mode-group"><legend>旧标的如何处理？</legend>
+            <label class="mode-card"><input type="radio" name="mode" value="natural" checked><span class="radio-mark"></span><span class="mode-copy"><strong>自然退出 <em>推荐</em></strong><small>停止旧标的新开仓，已有持仓继续按原规则卖出。</small></span><span class="mode-glyph">↗</span></label>
+            <label class="mode-card"><input type="radio" name="mode" value="close"><span class="radio-mark"></span><span class="mode-copy"><strong>平仓后切换</strong><small>撤销旧标的挂单，完成平仓后再监控新标的。</small></span><span class="mode-glyph">⇄</span></label>
+            <label class="mode-card"><input type="radio" name="mode" value="parallel"><span class="radio-mark"></span><span class="mode-copy"><strong>同时交易</strong><small>保留现有标的策略，将新标的加入监控。</small></span><span class="mode-glyph">＋</span></label>
+          </fieldset>
+          <div class="switch-summary" id="switchSummary">AAPL 停止新开仓 → TSLA 开始监控</div><button class="primary-button" id="reviewButton">预览切换计划 <span>→</span></button><p class="button-caption">仅在满足买入规则时下单，切换不等于立即买入</p>
+        </section>
+      </div>
+
+      <section class="risk-bar" aria-label="账户风控与操作"><div class="risk-info"><span class="shield">◇</span><div><strong>单票上限 30% · 成本止损 8%</strong><span>账户总仓位上限待确认</span></div></div><div class="exposure"><div><span>账户已用仓位</span><b id="exposureValue">18.6% <em>/ 净资产</em></b></div><div class="progress-track"><span id="exposureBar"></span></div></div><div class="risk-actions"><button id="pauseButton" class="secondary-button">Ⅱ 暂停新开仓</button><button id="closeAllButton" class="danger-button">全部平仓</button></div></section>
+
+      <section class="panel strategy-panel" id="strategy" aria-labelledby="strategyTitle">
+        <div class="panel-heading"><div><span class="section-number">RULES</span><h2 id="strategyTitle">多周期布林策略</h2></div><span class="tag amber-tag">参数已记录 · 执行待接入</span></div>
+        <div class="strategy-parameters"><div><span>布林周期 / 标准差倍数</span><strong>10 <em>/</em> 1.5</strong><small>4 小时 · 30 分钟 · 15 分钟</small></div><div><span>单票总仓位上限</span><strong>30<em>%</em></strong><small>占账户总资金，分批进场</small></div><div><span>持仓成本止损</span><strong class="red">−8<em>%</em></strong><small>成本参考价 × 0.92，触发清仓</small></div><div><span>美股交易时段</span><strong class="session-title">全部可交易时段</strong><small>盘前 / 盘中 / 盘后 / 可用夜盘</small></div></div>
+        <div class="rules-grid">
+          <article class="rule-card"><div class="rule-heading"><h3>01 / 开仓条件</h3><span>三批 · 每批 10%</span></div><ol><li><b>4 小时 2 根 + 30 分钟 5 根</b><p>各周期最近连续的已收盘 K 线，收盘价均高于各自对应中轨；两个周期中轨方向同向。</p></li><li><b>15 分钟回踩</b><p>回踩中轨不跌破，再分批买入；不套用连续收稳根数。</p></li><li><b>仓位约束</b><p>最多三批，每批占总资金 10%；单票累计不超过 30%。</p></li></ol><div class="rule-pending">待确认：方向判定、回踩容差、独立信号与加仓间隔。</div></article>
+          <article class="rule-card"><div class="rule-heading"><h3>02 / 分段止盈</h3><span>50 / 30 / 20</span></div><ol><li><b>4 小时上轨 · 平 50%</b><p>价格触及上轨，先锁定一部分利润。</p></li><li><b>30 分钟上轨 · 再平 30%</b><p>第一阶段之后，触及上轨执行第二档。</p></li><li><b>剩余 20% · 跟随趋势</b><p>保留趋势仓位，继续受止损规则约束。</p></li></ol><div class="rule-pending">待确认：减仓比例基准、同一时刻双触轨的处理。</div></article>
+          <article class="rule-card"><div class="rule-heading"><h3>03 / 止损与退出</h3><span>盘中响应</span></div><ul><li><b>持仓成本亏损达到 8%</b><p>触发全清，不以账户总资金计算亏损比例。</p></li><li><b>15 分钟中轨反向跌破</b><p>盘中立即触发全清，不等待 K 线收盘。</p></li><li><b>4 小时收不回中轨 → 全清</b><p>30 分钟有效跌破下轨 → 先平半仓。</p></li></ul><div class="rule-pending">待确认：30 分钟有效跌破标准、重复触发防护。</div></article>
+        </div>
+        <div class="strategy-notes"><p>全时段包含可用夜盘，实际交易需满足长桥账户权限、标的及时段支持；休市或无法成交时不能视为平仓完成。</p><p>跨时段 4 小时 K 线切分、夜盘是否纳入指标、未收盘布林轨道的计算方式仍待确认。当前未计算交易信号。</p><p>8% 是止损触发阈值，不是成交亏损保证；跳空、流动性与滑点可能使实际亏损超过阈值。</p></div>
+      </section>
+
+      <section class="panel positions-panel" id="positions"><div class="panel-heading"><div class="table-tabs" role="tablist" aria-label="持仓与订单"><button role="tab" id="positionsTab" aria-selected="true" aria-controls="tableContent" data-tab="positions" class="active">策略持仓 <span id="holdingsCount">1</span></button><button role="tab" id="ordersTab" aria-selected="false" aria-controls="tableContent" data-tab="orders" tabindex="-1">未成交订单 <span id="ordersCount">2</span></button></div><span class="small-label">只展示本系统管理的仓位</span></div><div id="tableContent" role="tabpanel" aria-labelledby="positionsTab" tabindex="0" class="table-container"></div></section>
+
+      <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><span class="section-number">03</span><h2>操作记录</h2><span id="logCount" class="count-pill">1</span></div><span class="small-label">当前浏览器 · 演示记录</span></div><div id="activityList" class="activity-list" aria-live="polite"></div></section>
+      <footer><span><b>flora</b> &nbsp; 把每一次交易，交还给规则。</span><span>LONG­BRIDGE OPENAPI <i>·</i> UI PREVIEW / 01</span></footer>
+    </main>
+  </div>
+  <dialog id="actionDialog" aria-labelledby="dialogTitle"><div class="dialog-top"><span class="eyebrow" id="dialogEyebrow">REVIEW YOUR PLAN</span><button id="closeDialog" class="icon-button" aria-label="关闭">×</button></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="dialog-actions"><button id="cancelDialog" class="secondary-button">返回修改</button><button id="confirmDialog" class="primary-button">确认模拟执行</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>'use strict';
+
+// Browser-only prototype. No brokerage connection or order API is present.
+const CATALOG = {
+  AAPL: { name: 'Apple Inc.', cn: '苹果', price: 186.42, change: '+1.24%', icon: 'A' },
+  TSLA: { name: 'Tesla, Inc.', cn: '特斯拉', price: 248.50, change: '+2.18%', icon: 'T' },
+  NVDA: { name: 'NVIDIA Corporation', cn: '英伟达', price: 138.25, change: '+1.76%', icon: 'N' },
+  MSFT: { name: 'Microsoft Corporation', cn: '微软', price: 425.80, change: '+0.83%', icon: 'M' },
+  SPY: { name: 'SPDR S&P 500 ETF Trust', cn: '标普 500 ETF', price: 586.42, change: '+0.61%', icon: 'S' }
+};
+const KEY = 'flora-trading-preview-v1';
+// Confirmed parameters. This UI preview does not execute a trading strategy.
+const STRATEGY = Object.freeze({ bollPeriod: 10, bollMultiplier: 1.5, confirmedBars4h: 2, confirmedBars30m: 5, entryBatches: 3, batchAllocation: 0.10, symbolAllocation: 0.30, costStopLoss: 0.08, intrabar15mStop: true, sessionScope: 'all_supported' });
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
+const modeNames = { natural: '自然退出', close: '平仓后切换', parallel: '同时交易' };
+const freshState = () => ({
+  version: 1, current: 'AAPL', active: ['AAPL'], retiring: [], paused: false, cash: 81358,
+  positions: [{ symbol: 'AAPL', qty: 100, cost: 182.10 }],
+  orders: [
+    { id: 'SIM-1001', symbol: 'AAPL', side: 'buy', qty: 20, price: 183, purpose: '策略开仓' },
+    { id: 'SIM-1002', symbol: 'AAPL', side: 'sell', qty: 30, price: 192, purpose: '策略止盈' }
+  ],
+  logs: [{ time: new Date().toISOString(), title: '演示工作台已就绪', detail: '已载入 AAPL 示例持仓与 2 笔挂单；未连接长桥，不会产生真实交易。' }]
+});
+let storageOK = true;
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return freshState();
+    const s = JSON.parse(raw);
+    const validSymbol = symbol => Object.hasOwn(CATALOG, symbol);
+    if (s.version !== 1 || !validSymbol(s.current) || !Number.isFinite(s.cash) || s.cash < 0 || typeof s.paused !== 'boolean'
+      || !Array.isArray(s.active) || !s.active.every(validSymbol) || !Array.isArray(s.retiring) || !s.retiring.every(validSymbol)
+      || !Array.isArray(s.positions) || !s.positions.every(p => validSymbol(p.symbol) && Number.isFinite(p.qty) && p.qty > 0 && Number.isFinite(p.cost) && p.cost > 0)
+      || !Array.isArray(s.orders) || !s.orders.every(o => validSymbol(o.symbol) && ['buy', 'sell'].includes(o.side) && Number.isFinite(o.qty) && o.qty > 0 && Number.isFinite(o.price) && o.price > 0 && typeof o.id === 'string')
+      || !Array.isArray(s.logs) || !s.logs.every(l => typeof l.title === 'string' && typeof l.detail === 'string' && Number.isFinite(Date.parse(l.time)))) return freshState();
+    return s;
+  } catch { storageOK = false; return freshState(); }
+}
+let state = loadState();
+let tab = 'positions';
+let busy = false;
+let pending = null;
+let toastTimer;
+const dialog = $('#actionDialog');
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { storageOK = false; toast('浏览器无法保存状态，刷新后演示操作可能丢失。'); }
+}
+function log(title, detail) {
+  state.logs.unshift({ time: new Date().toISOString(), title, detail });
+  state.logs = state.logs.slice(0, 80);
+}
+function toast(message) {
+  $('#toast').textContent = message;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 4500);
+}
+function selection() { return $('#symbolInput').value.trim().toUpperCase().replace(/\.US$/, ''); }
+function mode() { return $('input[name="mode"]:checked').value; }
+function positionValue() { return state.positions.reduce((total, p) => total + p.qty * CATALOG[p.symbol].price, 0); }
+function equity() { return state.cash + positionValue(); }
+function normalizeRetiring() { state.retiring = state.retiring.filter(symbol => state.positions.some(p => p.symbol === symbol)); }
+function renderSelection() {
+  const symbol = selection();
+  const stock = CATALOG[symbol];
+  $$('.stock-options button').forEach(b => b.classList.toggle('selected', b.dataset.symbol === symbol));
+  if (!Object.hasOwn(CATALOG, symbol)) {
+    $('#symbolFeedback').innerHTML = '<span class="notice-icon">!</span><div><b>请选择列表中的演示标的</b><span>真实股票搜索和可交易性校验将在接入长桥后提供</span></div>';
+  } else {
+    $('#symbolFeedback').innerHTML = `<span class="mini-stock">${stock.icon}</span><div><b>${stock.name}</b><span>${symbol}.US · ${symbol === 'SPY' ? 'NYSE ARCA' : 'NASDAQ'}</span></div><span class="valid-label">✓ 演示标的</span>`;
+  }
+  const duplicate = state.active.includes(symbol) || state.retiring.includes(symbol);
+  const summaries = {
+    natural: `${state.current} 停止新开仓 → ${symbol || '新标的'} 开始监控`,
+    close: `${state.current} 撤单并平仓 → 确认完成 → ${symbol || '新标的'} 开始监控`,
+    parallel: `保留现有策略 → 加入 ${symbol || '新标的'} → 共用账户风险额度`
+  };
+  $('#switchSummary').textContent = duplicate ? `${symbol} 已在管理中，请选择其他标的` : summaries[mode()] + (state.paused ? '（当前全局暂停新开仓）' : '');
+  $('#reviewButton').disabled = busy || !Object.hasOwn(CATALOG, symbol) || duplicate;
+}
+function render() {
+  const value = positionValue();
+  const pnl = state.positions.reduce((sum, p) => sum + p.qty * (CATALOG[p.symbol].price - p.cost), 0);
+  const cost = value - pnl;
+  const ratio = equity() > 0 ? value / equity() * 100 : 0;
+  const stock = CATALOG[state.current];
+  $('#equity').textContent = money(equity());
+  $('#marketValue').textContent = money(value);
+  $('#cash').textContent = money(state.cash);
+  $('#pnl').textContent = `${pnl >= 0 ? '+' : '-'}${money(Math.abs(pnl))}`;
+  $('#pnl').className = pnl >= 0 ? 'green' : 'red';
+  $('#pnlPercent').textContent = `${pnl >= 0 ? '+' : ''}${cost ? (pnl / cost * 100).toFixed(2) : '0.00'}%`;
+  $('#positionCount').textContent = `${state.positions.length} 个持仓标的`;
+  $('#holdingsCount').textContent = state.positions.length;
+  $('#ordersCount').textContent = state.orders.length;
+  $('#navCount').textContent = state.active.length + state.retiring.length;
+  $('#currentIcon').textContent = stock.icon;
+  $('#currentSymbol').innerHTML = `${state.current}<span>.US</span>`;
+  $('#currentName').textContent = `${stock.cn} · ${stock.name}`;
+  $('.exchange').textContent = state.current === 'SPY' ? 'NYSE ARCA' : 'NASDAQ';
+  $('#currentPrice').textContent = money(stock.price);
+  $('#currentChange').textContent = stock.change;
+  const currentPosition = state.positions.find(p => p.symbol === state.current);
+  $('#currentShares').textContent = `${currentPosition?.qty || 0} 股`;
+  $('#currentOrders').textContent = `${state.orders.filter(o => o.symbol === state.current).length} 笔`;
+  $('#activeBadge').textContent = state.paused ? '新开仓已暂停' : '监控中';
+  $('#activeBadge').className = `tag ${state.paused ? 'amber-tag' : 'green-tag'}`;
+  $('#systemStatus').innerHTML = `<i class="status-dot"></i>${state.paused ? '新开仓已暂停' : '模拟监控中'}`;
+  $('#managedList').innerHTML = [...state.active.map(s => `<span class="managed-chip"><b>${s}</b> · ${state.paused ? '暂停开仓' : '监控中'}</span>`), ...state.retiring.map(s => `<span class="managed-chip"><b>${s}</b> · 仅管理退出</span>`)].join('');
+  $('#exposureValue').innerHTML = `${ratio.toFixed(1)}% <em>/ 净资产</em>`;
+  $('#exposureBar').style.width = `${Math.min(100, ratio)}%`;
+  $('#pauseButton').textContent = state.paused ? '▷ 恢复新开仓' : 'Ⅱ 暂停新开仓';
+  $('#closeAllButton').disabled = busy || (!state.positions.length && !state.orders.length);
+  $('#pauseButton').disabled = busy;
+  $('#resetButton').disabled = busy;
+  $('#logCount').textContent = state.logs.length;
+  $('#activityList').innerHTML = state.logs.map(l => `<div class="activity-row"><span class="activity-icon">✓</span><div class="activity-copy"><b>${escapeHtml(l.title)}</b><p>${escapeHtml(l.detail)}</p></div><time datetime="${escapeHtml(l.time)}">${new Date(l.time).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}</time></div>`).join('');
+  // Reuse the illustrative sparkline while adapting its axis to the selected example quote.
+  $$('.chart-grid span').forEach((el, i) => { el.textContent = Math.round(stock.price * (1.01 - i * .015)); });
+  renderTable();
+  renderSelection();
+}
+function renderTable() {
+  $$('.table-tabs button').forEach(b => { const selected = b.dataset.tab === tab; b.classList.toggle('active', selected); b.setAttribute('aria-selected', selected); b.tabIndex = selected ? 0 : -1; });
+  $('#tableContent').setAttribute('aria-labelledby', tab === 'positions' ? 'positionsTab' : 'ordersTab');
+  if (tab === 'positions') {
+    $('#tableContent').innerHTML = state.positions.length ? `<table><thead><tr><th>交易标的</th><th>持仓数量</th><th>平均成本</th><th>8% 止损参考价</th><th>示例现价</th><th>浮动盈亏</th><th>管理状态</th></tr></thead><tbody>${state.positions.map(p => {
+      const pl = (CATALOG[p.symbol].price - p.cost) * p.qty;
+      return `<tr><td><div class="table-symbol"><span>${CATALOG[p.symbol].icon}</span><div><b>${p.symbol}.US</b><small>${CATALOG[p.symbol].cn}</small></div></div></td><td>${p.qty} 股</td><td>${money(p.cost)}</td><td class="red">${money(p.cost * (1 - STRATEGY.costStopLoss))}<small>按示例均价 · 未执行</small></td><td>${money(CATALOG[p.symbol].price)}</td><td class="${pl >= 0 ? 'green' : 'red'}">${pl >= 0 ? '+' : '-'}${money(Math.abs(pl))}</td><td><span class="tag ${state.retiring.includes(p.symbol) ? 'amber-tag' : 'green-tag'}">${state.retiring.includes(p.symbol) ? '仅管理退出' : state.paused ? '暂停开仓 · 继续管理' : '策略管理中'}</span></td></tr>`;
+    }).join('')}</tbody></table>` : '<div class="empty-state">当前没有策略持仓。监控新标的不代表立即买入。</div>';
+  } else {
+    $('#tableContent').innerHTML = state.orders.length ? `<table><thead><tr><th>交易标的 / 订单号</th><th>方向</th><th>数量</th><th>限价</th><th>状态</th><th>操作</th></tr></thead><tbody>${state.orders.map(o => `<tr><td><b>${o.symbol}.US</b><small>${escapeHtml(o.id)}</small></td><td class="${o.side === 'buy' ? 'green' : 'red'}">${o.side === 'buy' ? '买入开仓' : '卖出平仓'}</td><td>${o.qty} 股</td><td>${money(o.price)}</td><td><span class="tag amber-tag">模拟待成交</span></td><td><button class="secondary-button" data-cancel-order="${escapeHtml(o.id)}" ${busy ? 'disabled' : ''}>撤单</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty-state">暂无未成交订单。</div>';
+  }
+}
+function openDialog(title, body, action, { danger = false, label = '确认模拟执行', info = false } = {}) {
+  if (busy) return;
+  pending = action;
+  $('#dialogTitle').textContent = title;
+  $('#dialogBody').innerHTML = body;
+  $('#dialogEyebrow').textContent = danger ? 'REVIEW WITH CARE' : 'REVIEW YOUR PLAN';
+  $('#confirmDialog').className = `primary-button${danger ? ' danger-confirm' : ''}`;
+  $('#confirmDialog').textContent = label;
+  $('#confirmDialog').disabled = false;
+  $('#confirmDialog').hidden = info;
+  $('#cancelDialog').textContent = info ? '知道了' : '返回修改';
+  $('#cancelDialog').disabled = false;
+  $('#closeDialog').disabled = false;
+  if (!dialog.open) dialog.showModal();
+  if (danger) $('#cancelDialog').focus();
+}
+function closeDialog() { if (!busy) { dialog.close(); pending = null; } }
+function planList(items) { return `<ol class="plan-list">${items.map((item, i) => `<li><span class="step">${i + 1}</span><span>${item}</span></li>`).join('')}</ol>`; }
+function reviewSwitch() {
+  if ($('#reviewButton').disabled) return;
+  const from = state.current, to = selection(), choice = mode();
+  const holding = state.positions.find(p => p.symbol === from);
+  const buyOrders = state.orders.filter(o => o.symbol === from && o.side === 'buy');
+  const allOrders = state.orders.filter(o => o.symbol === from);
+  const otherActive = state.active.filter(s => s !== from);
+  const details = choice === 'natural'
+    ? [`停止 ${from} 新开仓，撤销 ${buyOrders.length} 笔未成交开仓单。`, `保留 ${holding?.qty || 0} 股 ${from}，已有卖出挂单及原卖出规则继续有效。`, `${to} 加入监控，满足买入规则且通过账户风控后才下单。`]
+    : choice === 'close'
+      ? [`撤销 ${from} 的全部 ${allOrders.length} 笔挂单。`, `模拟以示例价 ${money(CATALOG[from].price)} 卖出 ${holding?.qty || 0} 股 ${from}，确认完成后才切换。`, `${to} 加入监控，不立即买入。真实成交价与完成时间需以券商回报为准。`]
+      : [`保留 ${state.active.join('、')} 的策略和现有订单。`, `${to} 加入监控，独立跟踪信号与仓位。`, '单票总仓位上限 30%，账户总仓位上限待确认。此原型不自动买入，也不代表后台风控已接通。'];
+  openDialog('确认标的切换', `<div class="dialog-route">${from}.US <span>${choice === 'parallel' ? '＋' : '→'} ${modeNames[choice]}</span> ${to}.US</div>${planList(details)}${otherActive.length && choice !== 'parallel' ? `<div class="dialog-note">本次仅替换当前标的 ${from}，${otherActive.join('、')} 继续运行。</div>` : ''}<div class="dialog-note">本次仅模拟执行，不发送真实订单。${state.paused ? '<br><b>全局暂停仍然有效：新标的不会恢复新开仓。</b>' : ''}</div>`, { type: 'switch', from, to, choice });
+}
+function reviewPause() {
+  const resume = state.paused;
+  const buys = state.orders.filter(o => o.side === 'buy').length;
+  openDialog(resume ? '恢复新开仓？' : '暂停所有标的新开仓？', planList(resume ? [
+    `${state.active.join('、')} 恢复等待买入信号。`, '已撤销的订单不会自动恢复；仅管理退出的标的仍不新开仓。', '恢复不等于立即买入，已有持仓继续管理。'
+  ] : [
+    `暂停全部标的新开仓，并撤销 ${buys} 笔未成交开仓单。`, '保留持仓和卖出挂单，已有仓位继续按卖出规则管理。', '此操作不会平仓；切换新标的也不会自动解除全局暂停。'
+  ]) + '<div class="dialog-note">仅改变当前浏览器里的演示状态。</div>', { type: 'pause', resume });
+}
+function reviewCloseAll() {
+  openDialog('全部平仓并暂停策略？', planList([
+    `暂停所有标的新开仓，撤销全部 ${state.orders.length} 笔策略挂单。`,
+    `按示例报价模拟卖出 ${state.positions.length} 个标的，共 ${state.positions.reduce((n, p) => n + p.qty, 0)} 股，参考市值 ${money(positionValue())}。`,
+    '完成后保持暂停，不自动重新买入。不涉及账户内手动或其他系统管理的仓位。'
+  ]) + '<div class="dialog-note">本界面没有真实交易连接。未来接入实盘后，平仓可能分批成交、失败或等待开市，必须等待券商确认。</div><label class="confirm-check"><input type="checkbox" id="closeAllCheck">我确认模拟清空所有策略持仓，并暂停新开仓。</label>', { type: 'closeAll' }, { danger: true, label: '确认模拟全部平仓' });
+  $('#confirmDialog').disabled = true;
+  $('#closeAllCheck').addEventListener('change', e => { $('#confirmDialog').disabled = !e.target.checked; });
+}
+function applyAction(action) {
+  if (action.type === 'switch') {
+    if (!state.active.includes(action.from) || state.active.includes(action.to) || state.retiring.includes(action.to)) throw new Error('标的状态已变化，请重新预览。');
+    if (action.choice === 'natural') {
+      state.orders = state.orders.filter(o => !(o.symbol === action.from && o.side === 'buy'));
+      state.active = state.active.filter(s => s !== action.from);
+      if (state.positions.some(p => p.symbol === action.from)) state.retiring.push(action.from);
+    }
+    if (action.choice === 'close') {
+      state.orders = state.orders.filter(o => o.symbol !== action.from);
+      const p = state.positions.find(p => p.symbol === action.from);
+      if (p) state.cash += p.qty * CATALOG[p.symbol].price;
+      state.positions = state.positions.filter(p => p.symbol !== action.from);
+      state.active = state.active.filter(s => s !== action.from);
+    }
+    state.active.push(action.to);
+    state.current = action.to;
+    normalizeRetiring();
+    log(`${action.from} → ${action.to} · ${modeNames[action.choice]}`, `模拟切换完成。${action.choice === 'natural' ? '旧标的开仓挂单已撤销，保留持仓及卖出挂单。' : action.choice === 'close' ? '旧标的挂单已撤销，持仓已按示例价模拟卖出。' : '现有策略保留，新标的已加入监控。'}新标的未买入。${state.paused ? '全局暂停继续有效。' : ''}`);
+  } else if (action.type === 'pause') {
+    state.paused = !action.resume;
+    const buys = state.orders.filter(o => o.side === 'buy').length;
+    if (state.paused) state.orders = state.orders.filter(o => o.side !== 'buy');
+    log(state.paused ? '已暂停所有标的新开仓' : '已恢复新开仓监控', state.paused ? `模拟撤销 ${buys} 笔开仓挂单；已有持仓和卖出挂单继续管理。` : '等待策略买入信号，不自动重建已撤订单。仅管理退出的标的仍不新开仓。');
+  } else if (action.type === 'closeAll') {
+    const count = state.positions.length;
+    state.cash += positionValue();
+    state.positions = [];
+    state.orders = [];
+    state.retiring = [];
+    state.paused = true;
+    log('全部平仓 · 模拟完成', `已撤销策略挂单，${count} 个标的按示例报价模拟平仓，未计交易费用。新开仓保持暂停。`);
+  } else if (action.type === 'cancel') {
+    const order = state.orders.find(o => o.id === action.id);
+    if (!order) throw new Error('订单已不存在，请刷新列表。');
+    state.orders = state.orders.filter(o => o.id !== action.id);
+    log('订单已模拟撤销', `${order.symbol}.US · ${order.id} · ${order.side === 'buy' ? '买入' : '卖出'} ${order.qty} 股。持仓未改变。`);
+  } else if (action.type === 'reset') {
+    state = freshState();
+    $('#symbolInput').value = 'TSLA';
+    $('input[value="natural"]').checked = true;
+  }
+}
+async function execute() {
+  if (busy || !pending || $('#confirmDialog').disabled) return;
+  const action = { ...pending };
+  busy = true;
+  $('#confirmDialog').disabled = true;
+  $('#closeDialog').disabled = true;
+  $('#cancelDialog').disabled = true;
+  $('#dialogTitle').textContent = '正在模拟执行';
+  $('#dialogBody').innerHTML = '<div class="execution-progress"><span style="width:8%"></span></div><div class="running-step">① 核对策略持仓与订单</div><div class="running-step">② 模拟执行操作计划</div><div class="running-step">③ 更新工作台并保存操作记录</div><div class="dialog-note">这是界面演示，不会连接券商。刷新页面会放弃尚未完成的模拟操作。</div>';
+  const steps = $$('.running-step');
+  try {
+    for (let i = 0; i < steps.length; i++) {
+      await new Promise(resolve => setTimeout(resolve, 450));
+      steps[i].classList.add('done');
+      $('.execution-progress span').style.width = `${(i + 1) / steps.length * 100}%`;
+    }
+    applyAction(action);
+    save();
+    dialog.close();
+    toast(storageOK ? '模拟操作完成，工作台状态已更新。' : '模拟完成，但状态无法保存，刷新后可能丢失。');
+  } catch (error) {
+    dialog.close();
+    toast(`模拟操作失败：${error.message}`);
+  } finally {
+    busy = false;
+    pending = null;
+    render();
+  }
+}
+
+$('#symbolInput').addEventListener('input', renderSelection);
+$$('.stock-options button').forEach(b => b.addEventListener('click', () => { $('#symbolInput').value = b.dataset.symbol; renderSelection(); }));
+$$('input[name="mode"]').forEach(radio => radio.addEventListener('change', renderSelection));
+$('#reviewButton').addEventListener('click', reviewSwitch);
+$('#pauseButton').addEventListener('click', reviewPause);
+$('#closeAllButton').addEventListener('click', reviewCloseAll);
+$('#confirmDialog').addEventListener('click', execute);
+$('#closeDialog').addEventListener('click', closeDialog);
+$('#cancelDialog').addEventListener('click', closeDialog);
+dialog.addEventListener('cancel', e => { e.preventDefault(); closeDialog(); });
+dialog.addEventListener('click', e => { if (e.target === dialog) { const box = dialog.getBoundingClientRect(); if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closeDialog(); } });
+$$('.table-tabs button').forEach(b => {
+  b.addEventListener('click', () => { tab = b.dataset.tab; renderTable(); });
+  b.addEventListener('keydown', event => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) { event.preventDefault(); tab = event.key === 'Home' ? 'positions' : event.key === 'End' ? 'orders' : tab === 'positions' ? 'orders' : 'positions'; renderTable(); $(`[data-tab="${tab}"]`).focus(); } });
+});
+$('#tableContent').addEventListener('click', e => {
+  const button = e.target.closest('[data-cancel-order]');
+  if (!button) return;
+  const order = state.orders.find(o => o.id === button.dataset.cancelOrder);
+  if (!order) return;
+  openDialog('确认撤销这笔订单？', planList([`${order.symbol}.US · ${order.id}`, `${order.side === 'buy' ? '买入' : '卖出'} ${order.qty} 股，限价 ${money(order.price)}。`, order.side === 'sell' ? '撤销卖出挂单后，持仓仍保留；本演示不会自动补挂卖出单。' : '撤销该笔开仓挂单，已有持仓不变。']) + '<div class="dialog-note">仅模拟撤单，不向券商发送指令。</div>', { type: 'cancel', id: order.id });
+});
+$('#resetButton').addEventListener('click', () => openDialog('重置演示工作台？', '<div class="dialog-note">将清除本浏览器保存的演示操作，恢复初始 AAPL 持仓、两笔挂单及 $100,000 模拟账户。不会影响任何真实账户。</div>', { type: 'reset' }, { label: '确认重置' }));
+$('#helpButton').addEventListener('click', () => openDialog('关于这个工作台', planList(['这是可交互的交易标的管理原型，未连接长桥 OpenAPI。', '可以演示标的切换、暂停与恢复、撤单、全部平仓和操作记录。', '报价与走势图均为示意。买卖规则、真实行情、可交易性校验和后台风控尚未接入。', '状态只保存在当前浏览器，不会跨设备同步。关闭页面后没有交易程序继续运行。']) + `<div class="dialog-note">${storageOK ? '可使用右上方“重置演示”恢复初始状态。' : '当前浏览器无法保存状态，刷新后操作可能丢失。'}</div>`, null, { info: true }));
+$$('nav a').forEach(link => link.addEventListener('click', () => { $$('nav a').forEach(a => a.classList.toggle('active', a === link)); }));
+// Avoid silently overwriting actions from another open preview tab.
+window.addEventListener('storage', event => {
+  if (event.key !== KEY) return;
+  if (busy) { toast('另一个页面更改了演示状态；请只使用一个页面操作。'); return; }
+  state = loadState();
+  if (dialog.open) closeDialog();
+  render();
+  toast('已同步同一浏览器另一个页面的演示状态。');
+});
+render();
+if (!storageOK) toast('浏览器无法保存状态，刷新后演示操作可能丢失。');
+</script>
+<script>'use strict';
+// Reuse the tested preview actions and state while arranging them for a phone.
+(() => {
+  const main = document.querySelector('main');
+  const makeScreen = (name, title, subtitle, selectors) => {
+    const section = document.createElement('section');
+    section.id = `phone-${name}`;
+    section.className = 'mobile-screen';
+    section.setAttribute('aria-label', title || '账户概览');
+    if (title) {
+      const heading = document.createElement('h1'); heading.className = 'mobile-page-title'; heading.textContent = title; section.append(heading);
+      const detail = document.createElement('p'); detail.className = 'mobile-page-sub'; detail.textContent = subtitle; section.append(detail);
+    }
+    for (const selector of selectors) section.append(document.querySelector(selector));
+    return section;
+  };
+  const screens = [
+    makeScreen('home', '', '', ['#overview', '.demo-notice', '.metrics', '.current-panel']),
+    makeScreen('trade', '调整你的交易标的', '先看清计划，再确认执行。切换不会立即买入。', ['.switch-panel', '.risk-bar']),
+    makeScreen('assets', '持仓与订单', '只管理本系统的仓位，每一次操作都有记录。', ['#positions', '#activity']),
+    makeScreen('rules', '让交易遵循规则', 'BOLL 10 / 1.5 · 4 小时 2 根 · 30 分钟 5 根', ['#strategy'])
+  ];
+  main.replaceChildren(...screens);
+  const footer = document.createElement('p');
+  footer.className = 'mobile-footer';
+  footer.textContent = 'FLORA / MOBILE PREVIEW · 未连接长桥，不会真实下单';
+  main.append(footer);
+  document.querySelector('.breadcrumb').textContent = 'flora.';
+  document.querySelector('.page-intro h1').innerHTML = '你的交易，一目了然<span class="title-dot">.</span>';
+  document.querySelector('.page-intro p').textContent = '美股交易工作台 · 一切尽在掌握';
+  document.querySelector('meta[name="viewport"]').content = 'width=device-width, initial-scale=1.0, viewport-fit=cover';
+  const icons = {
+    home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    trade: '<path d="M4 7h16m-5-4 5 4-5 4M20 17H4m5-4-5 4 5 4"/>',
+    assets: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-6 5h3M7 5V3h10v2"/>',
+    rules: '<path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/>'
+  };
+  const nav = document.createElement('nav');
+  nav.className = 'mobile-nav';
+  nav.setAttribute('aria-label', '手机主导航');
+  nav.innerHTML = [['home','概览'],['trade','交易'],['assets','持仓'],['rules','策略']].map(([id,label]) => `<button type="button" data-page="${id}" aria-controls="phone-${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg><span>${label}</span></button>`).join('');
+  document.body.append(nav);
+  function show(name, updateHash = true) {
+    if (!icons[name]) name = 'home';
+    screens.forEach(screen => { const active = screen.id === `phone-${name}`; screen.classList.toggle('active', active); screen.hidden = !active; });
+    nav.querySelectorAll('button').forEach(button => { const active = button.dataset.page === name; button.classList.toggle('active', active); if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
+    if (updateHash) { try { history.replaceState(null, '', `#${name}`); } catch {} }
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  nav.addEventListener('click', event => { const button = event.target.closest('[data-page]'); if (button) show(button.dataset.page); });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1), false));
+  const tradeLink = document.createElement('button');
+  tradeLink.className = 'mobile-section-link';
+  tradeLink.innerHTML = '<span>调整交易标的</span><span>→</span>';
+  tradeLink.addEventListener('click', () => show('trade'));
+  screens[0].append(tradeLink);
+  function labelCells() {
+    const labels = [...document.querySelectorAll('#tableContent th')].map(th => th.textContent);
+    document.querySelectorAll('#tableContent tbody tr').forEach(row => [...row.cells].forEach((cell,index) => { cell.dataset.label = labels[index]; }));
+  }
+  new MutationObserver(labelCells).observe(document.querySelector('#tableContent'), {childList:true,subtree:true});
+  labelCells();
+  show(location.hash.slice(1), false);
+})();
+</script>
+</body>
+</html>
