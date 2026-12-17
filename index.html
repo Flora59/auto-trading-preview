@@ -70,13 +70,13 @@ html{scroll-padding-top:78px}body{background:#e8ede8;font-size:14px}.sidebar{dis
 
       <section class="panel strategy-panel" id="strategy" aria-labelledby="strategyTitle">
         <div class="panel-heading"><div><span class="section-number">RULES</span><h2 id="strategyTitle">多周期布林策略</h2></div><span class="tag amber-tag">参数已记录 · 执行待接入</span></div>
-        <div class="strategy-parameters"><div><span>布林周期 / 标准差倍数</span><strong>10 <em>/</em> 1.5</strong><small>4 小时 · 30 分钟 · 15 分钟</small></div><div><span>单票总仓位上限</span><strong>30<em>%</em></strong><small>占账户总资金，分批进场</small></div><div><span>持仓成本止损</span><strong class="red">−8<em>%</em></strong><small>沿用已确认阈值 · 成本 × 0.92</small></div><div><span>趋势与指标数据</span><strong class="session-title">只看盘中趋势</strong><small>美东常规时段 · 排除盘前盘后夜盘</small></div></div>
+        <div class="strategy-parameters"><div><span>布林周期 / 标准差倍数</span><strong>10 <em>/</em> 1.5</strong><small>4 小时 · 30 分钟 · 15 分钟</small></div><div><span>单票总仓位上限</span><strong>30<em>%</em></strong><small>占账户总资金，分批进场</small></div><div><span>持仓成本止损</span><strong class="red">−8<em>%</em></strong><small>仅盘中触发 · 成本 × 0.92</small></div><div><span>指标与交易执行</span><strong class="session-title">仅美股常规时段</strong><small>开仓 / 加仓 / 止盈 / 止损均限盘中</small></div></div>
         <div class="rules-grid">
           <article class="rule-card"><div class="rule-heading"><h3>01 / 开仓条件</h3><span>三批 · 每批 10%</span></div><ol><li><b>4 小时 2 根 + 30 分钟 5 根</b><p>各周期最近连续的已收盘 K 线，收盘价均高于各自对应中轨；4 小时和 30 分钟中轨都必须向上，走平或向下不满足条件。</p></li><li><b>15 分钟回踩</b><p>回踩中轨不跌破，再分批买入；不套用连续收稳根数。</p></li><li><b>仓位约束</b><p>最多三批，每批占总资金 10%；单票累计不超过 30%。</p></li></ol><div class="rule-pending">待确认：中轨上行计算跨度、回踩容差、独立信号与加仓间隔。</div></article>
           <article class="rule-card"><div class="rule-heading"><h3>02 / 分段止盈</h3><span>50 / 30 / 20</span></div><ol><li><b>4 小时上轨 · 平 50%</b><p>价格触及上轨，先锁定一部分利润。</p></li><li><b>30 分钟上轨 · 再平 30%</b><p>第一阶段之后，触及上轨执行第二档。</p></li><li><b>剩余 20% · 跟随趋势</b><p>保留趋势仓位，继续受止损规则约束。</p></li></ol><div class="rule-pending">待确认：减仓比例基准、同一时刻双触轨的处理。</div></article>
           <article class="rule-card"><div class="rule-heading"><h3>03 / 止损与退出</h3><span>盘中响应</span></div><ul><li><b>持仓成本亏损达到 8%</b><p>触发全清，不以账户总资金计算亏损比例。</p></li><li><b>15 分钟中轨反向跌破</b><p>盘中立即触发全清，不等待 K 线收盘。</p></li><li><b>4 小时收不回中轨 → 全清</b><p>30 分钟有效跌破下轨 → 先平半仓。</p></li></ul><div class="rule-pending">待确认：30 分钟有效跌破标准、重复触发防护。</div></article>
         </div>
-        <div class="strategy-notes"><p>只看盘中趋势：三个周期的 K 线和布林带只使用美股常规时段行情。通常为美东 09:30–16:00，按交易所日历处理休市、提前收盘及夏令时。</p><p>盘前、盘后和夜盘不参与指标计算；是否也限制这些时段的开仓、止盈和止损执行，仍待确认。本次不自动取消持仓或挂单。</p><p>常规时段一天为 6.5 小时，4 小时 K 线的切分及不足 4 小时的尾段处理仍待确认；未收盘轨道的计算方式也待确认。当前未计算交易信号。</p><p>成本止损沿用此前确认的 8%。这是触发阈值，不是成交亏损保证；跳空、流动性与滑点可能使实际亏损超过阈值。</p></div>
+        <div class="strategy-notes"><p>三个周期的 K 线和布林带只使用美股常规时段行情；开仓、加仓、止盈和所有止损也仅在该时段执行。通常为美东 09:30–16:00，按交易所日历处理休市、提前收盘及夏令时。</p><p>盘前、盘后和夜盘不生成交易信号，也不执行策略订单，包括 8% 成本止损。只在盘中交易不等于收盘自动清仓；跨日持仓可继续保留。</p><p>常规时段一天为 6.5 小时，4 小时 K 线的切分及不足 4 小时的尾段处理仍待确认；未收盘轨道的计算方式也待确认。当前未计算交易信号，模拟按钮不代表真实时段风控已生效。</p><p>8% 是盘中止损触发阈值，不是成交亏损保证。盘外不止损，下一常规时段需按当时行情重新检查；隔夜跳空、流动性与滑点可能使实际亏损超过阈值。</p></div>
       </section>
 
       <section class="panel positions-panel" id="positions"><div class="panel-heading"><div class="table-tabs" role="tablist" aria-label="持仓与订单"><button role="tab" id="positionsTab" aria-selected="true" aria-controls="tableContent" data-tab="positions" class="active">策略持仓 <span id="holdingsCount">1</span></button><button role="tab" id="ordersTab" aria-selected="false" aria-controls="tableContent" data-tab="orders" tabindex="-1">未成交订单 <span id="ordersCount">2</span></button></div><span class="small-label">只展示本系统管理的仓位</span></div><div id="tableContent" role="tabpanel" aria-labelledby="positionsTab" tabindex="0" class="table-container"></div></section>
@@ -105,8 +105,8 @@ const STRATEGY = Object.freeze({
   entryBatches: 3, batchAllocation: 0.10, symbolAllocation: 0.30,
   costStopLoss: 0.08, intrabar15mStop: true,
   signalSessionScope: 'regular', exchangeTimeZone: 'America/New_York',
-  // Reconfirm order/stop availability after the user's regular-session trend update.
-  executionSessionScope: null
+  // All strategy actions, including cost stops, are regular-session only.
+  executionSessionScope: 'regular'
 });
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -415,7 +415,7 @@ if (!storageOK) toast('浏览器无法保存状态，刷新后演示操作可能
     makeScreen('home', '', '', ['#overview', '.demo-notice', '.metrics', '.current-panel']),
     makeScreen('trade', '调整你的交易标的', '先看清计划，再确认执行。切换不会立即买入。', ['.switch-panel', '.risk-bar']),
     makeScreen('assets', '持仓与订单', '只管理本系统的仓位，每一次操作都有记录。', ['#positions', '#activity']),
-    makeScreen('rules', '让交易遵循规则', '只看盘中趋势 · BOLL 10 / 1.5 · 4 小时 2 根 / 30 分钟 5 根', ['#strategy'])
+    makeScreen('rules', '让交易遵循规则', '仅盘中分析与交易 · BOLL 10 / 1.5 · 4 小时 2 根 / 30 分钟 5 根', ['#strategy'])
   ];
   main.replaceChildren(...screens);
   const footer = document.createElement('p');
